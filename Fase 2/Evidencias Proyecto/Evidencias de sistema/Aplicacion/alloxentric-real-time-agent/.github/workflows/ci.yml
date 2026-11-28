@@ -1,0 +1,91 @@
+# DART-14-5.6 — Integración continua (CI) con GitHub Actions.
+# Solo validaciones estáticas/unitarias: sin secretos, sin despliegues,
+# sin llamadas a proveedores de IA, sin sesiones LiveKit ni pruebas E2E reales.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  python-tests:
+    name: python-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.23"
+          python-version: "3.12"
+
+      - name: Install dependencies (uv.lock)
+        run: uv sync --frozen
+
+      - name: Run pytest
+        run: uv run --frozen pytest
+
+  web-quality:
+    name: web-quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web-demo
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9.15.9
+          package_json_file: web-demo/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.15.0
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Vitest
+        run: pnpm test
+
+      - name: ESLint
+        run: pnpm lint
+
+      - name: TypeScript
+        run: pnpm typecheck
+
+      - name: Build Next.js
+        run: pnpm build
+
+      - name: Verify out/_headers and CSP
+        run: |
+          set -eu
+          test -s out/_headers
+          test "$(grep -c 'Content-Security-Policy:' out/_headers)" -eq 1
+          if grep -Eq "'unsafe-inline'|'unsafe-eval'" out/_headers; then
+            echo "Unsafe source found in CSP" >&2
+            exit 1
+          fi
+          grep -q "script-src 'self' 'sha256-" out/_headers

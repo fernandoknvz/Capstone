@@ -1,0 +1,22 @@
+[project]
+name = "alloxentric-real-time-agent"
+version = "0.1.0"
+description = "Agente conversacional de voz en tiempo real (Alloxentric / Capstone Duoc UC). LLM (DeepSeek) y TTS (ElevenLabs) integrados en DART_14-1.6; STT aun PENDIENTE."
+requires-python = ">=3.10,<3.15"
+dependencies = [
+    "livekit-agents[openai,elevenlabs]>=1.8,<2",
+    "livekit-plugins-google==1.8.4",
+    "python-dotenv>=1.0,<2",
+]
+
+[project.scripts]
+alloxentric-agent = "alloxentric_real_time_agent.agent:run"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+]

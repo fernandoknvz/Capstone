@@ -1,0 +1,12 @@
+.next/
+out/
+node_modules/
+.netlify/
+.env
+.env.local
+.env.*.local
+coverage/
+.vercel
+
+# Vercel: salida generada por scripts/build-vercel-functions.mts
+/api/

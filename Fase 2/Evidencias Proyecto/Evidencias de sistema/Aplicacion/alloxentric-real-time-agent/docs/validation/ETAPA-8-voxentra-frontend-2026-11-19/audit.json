@@ -1,0 +1,38 @@
+{
+  "accessDesktop": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "title": "VOXENTRA — Agentes de voz inteligentes para tu negocio",
+    "notice": "Demostración con datos ficticios. No realiza operaciones reales ni está integrada con sistemas empresariales."
+  },
+  "accessMobile": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "brand": "VOXENTRA"
+  },
+  "catalogDesktop": {
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "cards": 7,
+    "brand": "VOXENTRA",
+    "brands": []
+  },
+  "catalogMobile": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "cards": 7
+  },
+  "callInitial": {
+    "state": "LISTO PARA LLAMAR",
+    "scope": "Prueba conversacional real documentada",
+    "buttons": [
+      "Volver a los agentes",
+      "Activar micrófono",
+      "Iniciar conversación"
+    ]
+  },
+  "callError": {
+    "alert": "No fue posible iniciar la conversación. Verifica que el worker esté disponible y vuelve a intentar.",
+    "state": "LISTO PARA LLAMAR"
+  }
+}

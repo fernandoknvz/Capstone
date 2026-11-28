@@ -1,0 +1,57 @@
+# .gitignore mínimo y agnóstico al stack (stack tecnológico PENDIENTE).
+# Objetivo: evitar versionar secretos, credenciales y archivos locales sensibles.
+
+# --- Variables de entorno ---
+.env
+.env.*
+*.env
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+
+# --- Credenciales y secretos ---
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+credentials.*.json
+service-account*.json
+secrets.*
+*.secret
+*.secrets
+.secrets/
+
+# --- Archivos genéricos del sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Archivos genéricos de editor/IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Configuración local de Claude Code (no compartida) ---
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- Python / uv (stack confirmado en DART_14-1.5) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
